@@ -13,7 +13,7 @@ app.all("/", (req, res) => {
   res.send("I am UP");
 });
 
-const todos = [
+let todos = [
   {
     id: "1",
     title: "Buy Milk",
@@ -41,5 +41,14 @@ app.post("/todos", (req, res) => {
   todos.push(newTodo);
   res.json({
     message: "New todo added.",
+  });
+});
+
+app.put("/update", (req, res) => {
+  const updateValue = req.body;
+  todos.forEach((val) => {
+    if (val.id === updateValue.id) {
+      todos;
+    }
   });
 });
