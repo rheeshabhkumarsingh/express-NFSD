@@ -7,6 +7,26 @@
 </head>
 <body>
     <h1>Short Polling</h1>
-    <div></div>
+    <div id="polling"></div>
 </body>
+<script>
+    async function getData() {
+        try {
+            const data = await fetch('/getData')
+            const result = await data.json()
+            document.getElementById('polling').innerText = result.data
+        }
+        catch(e) {
+            console.log(e)
+        }
+    }
+
+    function shortPolling() {
+        setInterval(()=> {
+            getData()
+        }, 5000)
+    }
+
+    shortPolling()
+</script>
 </html>
