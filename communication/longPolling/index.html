@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>polling</title>
+</head>
+<body>
+    <h1>Long Polling</h1>
+    <p id="polling"></p>
+    <script>
+        let currentData='';
+        let polling = document.getElementById("polling");
+        async function longPolling() {
+            try {
+                const data = await fetch(`/getData?lastData=${currentData}`)
+                const result = await data.json()
+                document.getElementById('polling').innerText = result.data;
+                currentData = result.data;
+                longPolling()
+            }
+            catch(e) {
+                console.log(e)
+            }
+        }
+        longPolling()
+    </script>
+</body>
+</html>
